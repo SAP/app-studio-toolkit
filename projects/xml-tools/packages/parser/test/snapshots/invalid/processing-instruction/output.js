@@ -2,21 +2,22 @@ module.exports = {
   cst: {
     name: "document",
     children: {
-      misc: [
+      element: [
         {
-          name: "misc",
+          name: "element",
           children: {
-            PROCESSING_INSTRUCTION: [
-              {
-                image: "<?a£?>",
-                startOffset: 0,
-                endOffset: 5,
-                tokenType: "PROCESSING_INSTRUCTION",
-              },
+            OPEN: [
+              { image: "<", startOffset: 0, endOffset: 0, tokenType: "OPEN" },
+            ],
+            Name: [
+              { image: "a", startOffset: 2, endOffset: 2, tokenType: "Name" },
             ],
           },
-          location: { startOffset: 0, endOffset: 5 },
+          location: { startOffset: 0, endOffset: 2 },
+          recoveredNode: true,
         },
+      ],
+      misc: [
         {
           name: "misc",
           children: {
@@ -32,16 +33,7 @@ module.exports = {
           location: { startOffset: 6, endOffset: 6 },
         },
       ],
-      element: [
-        {
-          name: "element",
-          children: {},
-          location: { startOffset: null, endOffset: null },
-          recoveredNode: true,
-        },
-      ],
     },
     location: { startOffset: 0, endOffset: 6 },
-    recoveredNode: true,
   },
 };

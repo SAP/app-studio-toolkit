@@ -37,14 +37,28 @@ module.exports = {
           children: {
             PROCESSING_INSTRUCTION: [
               {
-                image: "<?a?><?b?>",
+                image: "<?a?>",
                 startOffset: 69,
+                endOffset: 73,
+                tokenType: "PROCESSING_INSTRUCTION",
+              },
+            ],
+          },
+          location: { startOffset: 69, endOffset: 73 },
+        },
+        {
+          name: "misc",
+          children: {
+            PROCESSING_INSTRUCTION: [
+              {
+                image: "<?b?>",
+                startOffset: 74,
                 endOffset: 78,
                 tokenType: "PROCESSING_INSTRUCTION",
               },
             ],
           },
-          location: { startOffset: 69, endOffset: 78 },
+          location: { startOffset: 74, endOffset: 78 },
         },
         {
           name: "misc",
@@ -63,6 +77,21 @@ module.exports = {
         {
           name: "misc",
           children: {
+            PROCESSING_INSTRUCTION: [
+              {
+                image:
+                  '<?xml-stylesheet\n  type="text/xsl"\n  href="/Content/Glossary/main.xsl"\n?>',
+                startOffset: 80,
+                endOffset: 152,
+                tokenType: "PROCESSING_INSTRUCTION",
+              },
+            ],
+          },
+          location: { startOffset: 80, endOffset: 152 },
+        },
+        {
+          name: "misc",
+          children: {
             SEA_WS: [
               {
                 image: "\n",
@@ -73,49 +102,6 @@ module.exports = {
             ],
           },
           location: { startOffset: 153, endOffset: 153 },
-        },
-        {
-          name: "misc",
-          children: {
-            SEA_WS: [
-              {
-                image: "\n    ",
-                startOffset: 160,
-                endOffset: 164,
-                tokenType: "SEA_WS",
-              },
-            ],
-          },
-          location: { startOffset: 160, endOffset: 164 },
-        },
-        {
-          name: "misc",
-          children: {
-            PROCESSING_INSTRUCTION: [
-              {
-                image:
-                  '<?xml-stylesheet type="text/xsl" href="/Content/Glossary/main.xsl"?>',
-                startOffset: 165,
-                endOffset: 232,
-                tokenType: "PROCESSING_INSTRUCTION",
-              },
-            ],
-          },
-          location: { startOffset: 165, endOffset: 232 },
-        },
-        {
-          name: "misc",
-          children: {
-            SEA_WS: [
-              {
-                image: "\n",
-                startOffset: 233,
-                endOffset: 233,
-                tokenType: "SEA_WS",
-              },
-            ],
-          },
-          location: { startOffset: 233, endOffset: 233 },
         },
         {
           name: "misc",
@@ -137,81 +123,102 @@ module.exports = {
           name: "element",
           children: {
             OPEN: [
-              { image: "<", startOffset: 80, endOffset: 80, tokenType: "OPEN" },
+              {
+                image: "<",
+                startOffset: 154,
+                endOffset: 154,
+                tokenType: "OPEN",
+              },
             ],
             Name: [
               {
-                image: "xml-stylesheet",
-                startOffset: 82,
-                endOffset: 95,
+                image: "note",
+                startOffset: 155,
+                endOffset: 158,
                 tokenType: "Name",
               },
             ],
-            attribute: [
+            START_CLOSE: [
               {
-                name: "attribute",
-                children: {
-                  Name: [
-                    {
-                      image: "type",
-                      startOffset: 99,
-                      endOffset: 102,
-                      tokenType: "Name",
-                    },
-                  ],
-                  EQUALS: [
-                    {
-                      image: "=",
-                      startOffset: 103,
-                      endOffset: 103,
-                      tokenType: "EQUALS",
-                    },
-                  ],
-                  STRING: [
-                    {
-                      image: '"text/xsl"',
-                      startOffset: 104,
-                      endOffset: 113,
-                      tokenType: "STRING",
-                    },
-                  ],
-                },
-                location: { startOffset: 99, endOffset: 113 },
+                image: ">",
+                startOffset: 159,
+                endOffset: 159,
+                tokenType: "CLOSE",
               },
+            ],
+            content: [
               {
-                name: "attribute",
+                name: "content",
                 children: {
-                  Name: [
+                  chardata: [
                     {
-                      image: "href",
-                      startOffset: 117,
-                      endOffset: 120,
-                      tokenType: "Name",
+                      name: "chardata",
+                      children: {
+                        SEA_WS: [
+                          {
+                            image: "\n    ",
+                            startOffset: 160,
+                            endOffset: 164,
+                            tokenType: "SEA_WS",
+                          },
+                        ],
+                      },
+                      location: { startOffset: 160, endOffset: 164 },
+                    },
+                    {
+                      name: "chardata",
+                      children: {
+                        SEA_WS: [
+                          {
+                            image: "\n",
+                            startOffset: 233,
+                            endOffset: 233,
+                            tokenType: "SEA_WS",
+                          },
+                        ],
+                      },
+                      location: { startOffset: 233, endOffset: 233 },
                     },
                   ],
-                  EQUALS: [
+                  PROCESSING_INSTRUCTION: [
                     {
-                      image: "=",
-                      startOffset: 121,
-                      endOffset: 121,
-                      tokenType: "EQUALS",
-                    },
-                  ],
-                  STRING: [
-                    {
-                      image: '"/Content/Glossary/main.xsl"',
-                      startOffset: 122,
-                      endOffset: 149,
-                      tokenType: "STRING",
+                      image:
+                        '<?xml-stylesheet type="text/xsl" href="/Content/Glossary/main.xsl"?>',
+                      startOffset: 165,
+                      endOffset: 232,
+                      tokenType: "PROCESSING_INSTRUCTION",
                     },
                   ],
                 },
-                location: { startOffset: 117, endOffset: 149 },
+                location: { startOffset: 160, endOffset: 233 },
+              },
+            ],
+            SLASH_OPEN: [
+              {
+                image: "</",
+                startOffset: 234,
+                endOffset: 235,
+                tokenType: "SLASH_OPEN",
+              },
+            ],
+            END_NAME: [
+              {
+                image: "note",
+                startOffset: 236,
+                endOffset: 239,
+                tokenType: "Name",
+              },
+            ],
+            END: [
+              {
+                image: ">",
+                startOffset: 240,
+                endOffset: 240,
+                tokenType: "CLOSE",
               },
             ],
           },
-          location: { startOffset: 80, endOffset: 149 },
-          recoveredNode: true,
+          location: { startOffset: 154, endOffset: 240 },
         },
       ],
     },

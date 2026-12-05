@@ -103,7 +103,8 @@ const INVALID_SLASH_OPEN = createToken({
 
 const PROCESSING_INSTRUCTION = createToken({
   name: "PROCESSING_INSTRUCTION",
-  pattern: makePattern`<\\?${f.Name}.*\\?>`,
+  // "<?" + Name + XML whitespace + any characters + "?>"
+  pattern: makePattern`<\\?${f.Name}(?:[ \\t\\r\\n]+[\\s\\S]*?)?\\?>`,
 });
 
 const OPEN = createToken({ name: "OPEN", pattern: /</, push_mode: "INSIDE" });
