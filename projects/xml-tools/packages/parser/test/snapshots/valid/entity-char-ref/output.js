@@ -72,14 +72,28 @@ module.exports = {
                       children: {
                         SEA_WS: [
                           {
-                            image: "\n",
-                            startOffset: 48,
-                            endOffset: 48,
+                            image: "\n    ",
+                            startOffset: 40,
+                            endOffset: 44,
                             tokenType: "SEA_WS",
                           },
                         ],
                       },
-                      location: { startOffset: 48, endOffset: 48 },
+                      location: { startOffset: 40, endOffset: 44 },
+                    },
+                    {
+                      name: "chardata",
+                      children: {
+                        SEA_WS: [
+                          {
+                            image: "\n",
+                            startOffset: 61,
+                            endOffset: 61,
+                            tokenType: "SEA_WS",
+                          },
+                        ],
+                      },
+                      location: { startOffset: 61, endOffset: 61 },
                     },
                   ],
                   reference: [
@@ -111,6 +125,20 @@ module.exports = {
                       },
                       location: { startOffset: 20, endOffset: 26 },
                     },
+                    {
+                      name: "reference",
+                      children: {
+                        EntityRef: [
+                          {
+                            image: "&x1F600;",
+                            startOffset: 32,
+                            endOffset: 39,
+                            tokenType: "EntityRef",
+                          },
+                        ],
+                      },
+                      location: { startOffset: 32, endOffset: 39 },
+                    },
                   ],
                   element: [
                     {
@@ -119,24 +147,24 @@ module.exports = {
                         OPEN: [
                           {
                             image: "<",
-                            startOffset: 32,
-                            endOffset: 32,
+                            startOffset: 45,
+                            endOffset: 45,
                             tokenType: "OPEN",
                           },
                         ],
                         Name: [
                           {
                             image: "from",
-                            startOffset: 33,
-                            endOffset: 36,
+                            startOffset: 46,
+                            endOffset: 49,
                             tokenType: "Name",
                           },
                         ],
                         START_CLOSE: [
                           {
                             image: ">",
-                            startOffset: 37,
-                            endOffset: 37,
+                            startOffset: 50,
+                            endOffset: 50,
                             tokenType: "CLOSE",
                           },
                         ],
@@ -151,77 +179,77 @@ module.exports = {
                                     TEXT: [
                                       {
                                         image: "Tim",
-                                        startOffset: 38,
-                                        endOffset: 40,
+                                        startOffset: 51,
+                                        endOffset: 53,
                                         tokenType: "TEXT",
                                       },
                                     ],
                                   },
-                                  location: { startOffset: 38, endOffset: 40 },
+                                  location: { startOffset: 51, endOffset: 53 },
                                 },
                               ],
                             },
-                            location: { startOffset: 38, endOffset: 40 },
+                            location: { startOffset: 51, endOffset: 53 },
                           },
                         ],
                         SLASH_OPEN: [
                           {
                             image: "</",
-                            startOffset: 41,
-                            endOffset: 42,
+                            startOffset: 54,
+                            endOffset: 55,
                             tokenType: "SLASH_OPEN",
                           },
                         ],
                         END_NAME: [
                           {
                             image: "from",
-                            startOffset: 43,
-                            endOffset: 46,
+                            startOffset: 56,
+                            endOffset: 59,
                             tokenType: "Name",
                           },
                         ],
                         END: [
                           {
                             image: ">",
-                            startOffset: 47,
-                            endOffset: 47,
+                            startOffset: 60,
+                            endOffset: 60,
                             tokenType: "CLOSE",
                           },
                         ],
                       },
-                      location: { startOffset: 32, endOffset: 47 },
+                      location: { startOffset: 45, endOffset: 60 },
                     },
                   ],
                 },
-                location: { startOffset: 6, endOffset: 48 },
+                location: { startOffset: 6, endOffset: 61 },
               },
             ],
             SLASH_OPEN: [
               {
                 image: "</",
-                startOffset: 49,
-                endOffset: 50,
+                startOffset: 62,
+                endOffset: 63,
                 tokenType: "SLASH_OPEN",
               },
             ],
             END_NAME: [
               {
                 image: "note",
-                startOffset: 51,
-                endOffset: 54,
+                startOffset: 64,
+                endOffset: 67,
                 tokenType: "Name",
               },
             ],
             END: [
               {
                 image: ">",
-                startOffset: 55,
-                endOffset: 55,
+                startOffset: 68,
+                endOffset: 68,
                 tokenType: "CLOSE",
               },
             ],
           },
-          location: { startOffset: 0, endOffset: 55 },
+          location: { startOffset: 0, endOffset: 68 },
         },
       ],
       misc: [
@@ -231,16 +259,16 @@ module.exports = {
             SEA_WS: [
               {
                 image: "\n",
-                startOffset: 56,
-                endOffset: 56,
+                startOffset: 69,
+                endOffset: 69,
                 tokenType: "SEA_WS",
               },
             ],
           },
-          location: { startOffset: 56, endOffset: 56 },
+          location: { startOffset: 69, endOffset: 69 },
         },
       ],
     },
-    location: { startOffset: 0, endOffset: 56 },
+    location: { startOffset: 0, endOffset: 69 },
   },
 };
